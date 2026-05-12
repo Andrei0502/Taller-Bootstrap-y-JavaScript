@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Solicitudes de Permisos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            background-color: #165899;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .card {
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+        }
+        .form-label {
+            font-weight: bold;
+        }
+        footer {
+            background-color: #165899;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: auto;
+        }
+        .table-container {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+        }
+        .leccion-texto {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h2>Lección: Registro de Solicitudes de Permisos</h2>
+        <p>Alumno: Rios Viejo Andre</p>
+        <p>Materia: Desarrollo de Aplicaciones Web | SOF-S-MA-6-3</p>
+    </header>
+
+    <main class="container my-5">
+        <div class="card shadow-sm mx-auto col-lg-6 mb-5">
+            <div class="card-body p-4">
+                <form id="formulario">
+                    <div>
+                        <label for="cedula" class="form-label">Cédula:</label>
+                        <input type="text" id="cedula" class="form-control" placeholder="Ingrese su cédula" required>
+                    </div>
+
+                    <div>
+                        <label for="nombre" class="form-label">Nombre:</label>
+                        <input type="text" id="nombre" class="form-control" placeholder="Ingrese sus nombres" required>
+                    </div>
+
+                    <div>
+                        <label for="apellido" class="form-label">Apellido:</label>
+                        <input type="text" id="apellido" class="form-control" placeholder="Ingrese sus apellidos" required>
+                    </div>
+
+                    <div>
+                        <label for="fechaInicio" class="form-label">Fecha de Inicio:</label>
+                        <input type="date" id="fechaInicio" class="form-control" required>
+                    </div>
+
+                    <div>
+                        <label for="fechaFin" class="form-label">Fecha Fin:</label>
+                        <input type="date" id="fechaFin" class="form-control" required>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <button type="submit" class="btn btn-primary px-4">Agregar Solicitud</button>
+                        <div class="bg-secondary text-white px-3 py-2 rounded">
+                            Solicitudes registradas: <span id="contador" class="badge bg-white text-dark">0</span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="table-container shadow-sm mx-auto col-lg-10">
+            <table class="table table-bordered mb-0 text-center align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Cédula</th>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>Fecha de Inicio</th>
+                        <th>Fecha Fin</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaSolicitudes"> </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 Lección - Todos los derechos reservados
+    </footer>
+
+    <script>
+        const formulario = document.getElementById('formulario');
+        const tabla = document.getElementById('tablaSolicitudes');
+        const contador = document.getElementById('contador');
+
+        formulario.addEventListener('submit', function(event) {
+            event.preventDefault(); // Evitar recarga
+
+            // Captura de datos
+            const cedula = document.getElementById('cedula').value;
+            const nombre = document.getElementById('nombre').value;
+            const apellido = document.getElementById('apellido').value;
+            const fechaInicio = document.getElementById('fechaInicio').value;
+            const fechaFin = document.getElementById('fechaFin').value;
+
+            // Crear fila
+            const fila = document.createElement('tr');
+            fila.innerHTML = `
+                <td>${cedula}</td>
+                <td>${nombre}</td>
+                <td>${apellido}</td>
+                <td>${fechaInicio}</td>
+                <td>${fechaFin}</td>
+                <td><button class="btn btn-danger btn-sm eliminar">Eliminar</button></td>
+            `;
+
+            tabla.appendChild(fila);
+            actualizarContador();
+            formulario.reset(); // Reiniciar campos
+        });
+
+        // Eliminar registros
+        tabla.addEventListener('click', function(event) {
+            if (event.target.classList.contains('eliminar')) {
+                event.target.closest('tr').remove();
+                actualizarContador();
+            }
+        });
+
+        // Actualizar contador
+        function actualizarContador() {
+            contador.textContent = tabla.querySelectorAll('tr').length;
+        }
+    </script>
+</body>
+</html>
